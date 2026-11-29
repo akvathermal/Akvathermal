@@ -1,0 +1,19 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <p class="kicker">{{ i18n "nav_services" }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.lead }}<p class="page-lead">{{ . }}</p>{{ end }}
+  </div>
+</section>
+<div class="container page-body prose">
+  {{ .Content }}
+  {{ range .Pages }}
+    <article class="list-item">
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <p>{{ .Summary }}</p>
+    </article>
+  {{ end }}
+</div>
+{{ partial "cta-band" . }}
+{{ end }}

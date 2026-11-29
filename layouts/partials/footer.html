@@ -1,0 +1,39 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="{{ .Site.Home.RelPermalink }}">
+        <span class="brand-mark">{{ partial "icon" "water" }}</span>
+        <span class="brand-text">
+          <strong>{{ .Site.Params.brand }}</strong>
+          <small>{{ i18n "trust_systems_label" }}</small>
+        </span>
+      </a>
+      <p class="footer-tagline">{{ i18n "footer_tagline" }}</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>{{ i18n "footer_links_title" }}</h3>
+      <ul class="footer-links">
+        {{ range .Site.Menus.main }}
+          <li><a href="{{ .URL | relLangURL }}">{{ .Name }}</a></li>
+        {{ end }}
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>{{ i18n "footer_contact_title" }}</h3>
+      <ul class="footer-contact">
+        <li><a href="tel:{{ .Site.Params.phoneHref }}">{{ partial "icon" "phone" }}<span>{{ .Site.Params.phone }}</span></a></li>
+        <li><a href="mailto:{{ .Site.Params.email }}">{{ partial "icon" "mail" }}<span>{{ .Site.Params.email }}</span></a></li>
+        <li><span>{{ partial "icon" "pin" }}<span>{{ i18n "footer_area_label" }}: {{ .Site.Params.area }}</span></span></li>
+        <li><span>{{ partial "icon" "clock" }}<span>{{ i18n "contact_hours_value" }}</span></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {{ now.Year }} {{ .Site.Params.brand }}. {{ i18n "footer_rights" }}</p>
+    <p class="footer-legal">{{ .Site.Params.legalName }} &middot; {{ i18n "footer_eik_label" }} {{ .Site.Params.eik }}</p>
+    <p class="footer-meta">{{ i18n "footer_built" }}</p>
+  </div>
+</footer>

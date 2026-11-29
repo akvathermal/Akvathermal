@@ -1,0 +1,11 @@
+<section class="cta-band">
+  <div class="container cta-band-inner">
+    <div class="cta-band-text">
+      <h2>{{ i18n "cta_band_title" }}</h2>
+      <p>{{ i18n "cta_band_text" }}</p>
+    </div>
+    <a class="btn btn-light btn-lg" href="tel:{{ .Site.Params.phoneHref }}">
+      {{ partial "icon" "phone" }}<span>{{ i18n "cta_band_button" }}</span>
+    </a>
+  </div>
+</section>

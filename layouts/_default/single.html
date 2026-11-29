@@ -1,0 +1,66 @@
+{{ define "main" }}
+<article class="page">
+  <header class="page-hero">
+    <div class="container page-hero-inner">
+      <p class="kicker">{{ with .Params.kicker }}{{ . }}{{ else }}{{ .Section | humanize }}{{ end }}</p>
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.lead }}<p class="page-lead">{{ . }}</p>{{ end }}
+    </div>
+  </header>
+
+  {{ if .Params.showServices }}
+  <section class="section section--services">
+    <div class="container">
+      <div class="cards-grid">
+        {{ range (index hugo.Data .Site.Language.Lang).services }}
+        <article class="card">
+          <span class="card-icon">{{ partial "icon" .icon }}</span>
+          <h3>{{ .title }}</h3>
+          <p>{{ .desc }}</p>
+        </article>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
+  {{ if .Params.showContact }}
+  <section class="section">
+    <div class="container contact-layout">
+      <div class="contact-cards">
+        {{ $info := slice
+          (dict "icon" "phone" "label" (i18n "contact_phone_label") "value" .Site.Params.phone "href" (printf "tel:%s" .Site.Params.phoneHref))
+          (dict "icon" "mail" "label" (i18n "contact_email_label") "value" .Site.Params.email "href" (printf "mailto:%s" .Site.Params.email))
+          (dict "icon" "pin" "label" (i18n "contact_area_label") "value" .Site.Params.area "href" "")
+          (dict "icon" "clock" "label" (i18n "contact_hours_label") "value" (i18n "contact_hours_value") "href" "")
+        }}
+        {{ range $info }}
+        <div class="contact-card">
+          <span class="card-icon">{{ partial "icon" .icon }}</span>
+          <div>
+            <span class="contact-label">{{ .label }}</span>
+            {{ if .href }}<a class="contact-value" href="{{ .href }}">{{ .value }}</a>{{ else }}<span class="contact-value">{{ .value }}</span>{{ end }}
+          </div>
+        </div>
+        {{ end }}
+      </div>
+      <div class="contact-callout">
+        <span class="contact-callout-icon">{{ partial "icon" "phone" }}</span>
+        <h2>{{ i18n "contact_call_title" }}</h2>
+        <p>{{ i18n "contact_call_text" }}</p>
+        <a class="btn btn-primary btn-lg" href="tel:{{ .Site.Params.phoneHref }}">
+          {{ partial "icon" "phone" }}<span>{{ .Site.Params.phone }}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
+  {{ with .Content }}
+  <div class="container page-body prose">
+    {{ . }}
+  </div>
+  {{ end }}
+</article>
+{{ partial "cta-band" . }}
+{{ end }}

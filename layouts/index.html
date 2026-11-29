@@ -1,0 +1,129 @@
+{{ define "main" }}
+{{- $services := (index hugo.Data .Site.Language.Lang).services -}}
+{{- $featured := where $services "featured" true -}}
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="badge">{{ partial "icon" "shield" }}<span>{{ .Site.Params.heroBadge }}</span></span>
+      <h1>{{ i18n "hero_title" }}<br><span class="accent">{{ i18n "hero_title_accent" }}</span></h1>
+      <p class="hero-lead">{{ i18n "hero_lead" }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="tel:{{ .Site.Params.phoneHref }}">
+          {{ partial "icon" "phone" }}<span>{{ i18n "cta_call" }} · {{ .Site.Params.phone }}</span>
+        </a>
+        <a class="btn btn-ghost btn-lg" href="{{ "contact/" | relLangURL }}">{{ i18n "cta_quote" }}</a>
+      </div>
+      <ul class="hero-trust">
+        <li>{{ partial "icon" "check" }}<span>{{ i18n "why2_title" }}</span></li>
+        <li>{{ partial "icon" "check" }}<span>{{ i18n "why4_title" }}</span></li>
+        <li>{{ partial "icon" "check" }}<span>{{ i18n "trust_area_label" }}</span></li>
+      </ul>
+    </div>
+
+    <aside class="hero-panel" aria-label="{{ i18n "services_title" }}">
+      <div class="stat-card">
+        <strong>{{ .Site.Params.years }}<span class="stat-plus">+</span></strong>
+        <span>{{ i18n "hero_stat_years_label" }}</span>
+      </div>
+      <div class="stat-row">
+        <div class="stat-mini">
+          <strong>{{ .Site.Params.founded }}</strong>
+          <span>{{ i18n "hero_stat_founded_label" }}</span>
+        </div>
+        <div class="stat-mini">
+          <strong>{{ .Site.Params.area }}</strong>
+          <span>{{ i18n "hero_stat_area_label" }}</span>
+        </div>
+      </div>
+      <a class="panel-cta" href="tel:{{ .Site.Params.phoneHref }}">
+        <span class="panel-cta-icon">{{ partial "icon" "phone" }}</span>
+        <span class="panel-cta-text">
+          <small>{{ i18n "contact_phone_label" }}</small>
+          <strong>{{ .Site.Params.phone }}</strong>
+        </span>
+      </a>
+    </aside>
+  </div>
+</section>
+
+<div class="pipe-divider" aria-hidden="true">
+  <img src="{{ "img/pipe-band.svg" | relURL }}" alt="">
+</div>
+
+<section class="section section--services" id="services">
+  <div class="container">
+    <header class="section-head">
+      <p class="kicker">{{ i18n "services_kicker" }}</p>
+      <h2>{{ i18n "services_title" }}</h2>
+      <p class="section-lead">{{ i18n "services_lead" }}</p>
+    </header>
+    <div class="cards-grid">
+      {{ range $featured }}
+      <article class="card">
+        <span class="card-icon">{{ partial "icon" .icon }}</span>
+        <h3>{{ .title }}</h3>
+        <p>{{ .desc }}</p>
+      </article>
+      {{ end }}
+    </div>
+    <div class="section-more">
+      <a class="btn btn-outline" href="{{ "services/" | relLangURL }}">{{ i18n "services_more" }}<span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--why">
+  <div class="container why-layout">
+    <header class="section-head section-head--left">
+      <p class="kicker">{{ i18n "why_kicker" }}</p>
+      <h2>{{ i18n "why_title" }}</h2>
+      <p class="section-lead">{{ i18n "why_lead" }}</p>
+    </header>
+    <div class="why-grid">
+      {{ $why := slice
+        (dict "icon" "shield" "title" (i18n "why1_title") "text" (i18n "why1_text"))
+        (dict "icon" "sparkle" "title" (i18n "why2_title") "text" (i18n "why2_text"))
+        (dict "icon" "check" "title" (i18n "why3_title") "text" (i18n "why3_text"))
+        (dict "icon" "clock" "title" (i18n "why4_title") "text" (i18n "why4_text"))
+      }}
+      {{ range $why }}
+      <div class="why-item">
+        <span class="why-icon">{{ partial "icon" .icon }}</span>
+        <div>
+          <h3>{{ .title }}</h3>
+          <p>{{ .text }}</p>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="section section--process">
+  <div class="container">
+    <header class="section-head">
+      <p class="kicker">{{ i18n "process_kicker" }}</p>
+      <h2>{{ i18n "process_title" }}</h2>
+      <p class="section-lead">{{ i18n "process_lead" }}</p>
+    </header>
+    <ol class="process-grid">
+      {{ $steps := slice
+        (dict "t" (i18n "step1_title") "d" (i18n "step1_text"))
+        (dict "t" (i18n "step2_title") "d" (i18n "step2_text"))
+        (dict "t" (i18n "step3_title") "d" (i18n "step3_text"))
+        (dict "t" (i18n "step4_title") "d" (i18n "step4_text"))
+      }}
+      {{ range $i, $s := $steps }}
+      <li class="process-step">
+        <span class="step-num">{{ add $i 1 }}</span>
+        <h3>{{ $s.t }}</h3>
+        <p>{{ $s.d }}</p>
+      </li>
+      {{ end }}
+    </ol>
+  </div>
+</section>
+
+{{ partial "cta-band" . }}
+{{ end }}

@@ -1,0 +1,33 @@
+# Services (EN)
+- title: "Water supply systems"
+  icon: "water"
+  desc: "New installations and repairs of water supply systems, pipe replacement, fittings and water meters."
+  featured: true
+- title: "Drainage systems"
+  icon: "drain"
+  desc: "Construction and repair of drainage, unblocking, pipe replacement and inspection chambers."
+  featured: true
+- title: "Heating systems"
+  icon: "heating"
+  desc: "Central heating, radiators, underfloor heating and local heating solutions."
+  featured: true
+- title: "Bathroom plumbing"
+  icon: "bathroom"
+  desc: "Plumbing for bathrooms – water supply, drainage, sanitary ware installation and connections, ready for the finishing work."
+  featured: true
+- title: "Boilers & taps"
+  icon: "boiler"
+  desc: "Installation, replacement and repair of boilers, taps, traps and sanitary ware."
+  featured: true
+- title: "Emergency services"
+  icon: "emergency"
+  desc: "Fast response to leaks and breakdowns to limit the damage in time."
+  featured: true
+- title: "Pipe replacement"
+  icon: "pipes"
+  desc: "Replacing old pipes with PPR, PEX, copper and multilayer solutions."
+  featured: false
+- title: "Water meters & fittings"
+  icon: "meter"
+  desc: "Installation, replacement and checking of water meters, valves and shut-off fittings."
+  featured: false

@@ -1,0 +1,85 @@
+# Акватермал – ВиК услуги във Варна и региона
+baseURL = 'https://akvathermal.github.io/Akvathermal/'
+title = 'Акватермал'
+locale = 'bg-BG'
+defaultContentLanguage = 'bg'
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+enableEmoji = false
+
+# Параметри, използвани в шаблоните
+[params]
+  brand = 'Акватермал'
+  legalName = 'Акватермал ЕООД'
+  eik = '200563997'
+  phone = '+359 000 000 000'
+  phoneHref = '+359000000000'
+  email = 'info@akvathermal.bg'
+  area = 'Варна и региона'
+  founded = '2009'
+  years = '17'
+  showDrafts = false
+
+# Менюта по езици
+[languages]
+  [languages.bg]
+    label = 'Български'
+    weight = 1
+    title = 'Акватермал – ВиК услуги във Варна'
+    [languages.bg.params]
+      description = 'Професионални ВиК услуги във Варна и региона – водопровод, канализация и отоплителни системи. Нов монтаж и ремонт с близо 20 години опит. Основана през 2009 г.'
+      heroBadge = 'Близо 20 години опит'
+      area = 'Варна и региона'
+    [languages.bg.menu]
+      [[languages.bg.menu.main]]
+        name = 'Начало'
+        pageRef = '/'
+        weight = 1
+      [[languages.bg.menu.main]]
+        name = 'Услуги'
+        pageRef = '/services'
+        weight = 2
+      [[languages.bg.menu.main]]
+        name = 'За нас'
+        pageRef = '/about'
+        weight = 3
+      [[languages.bg.menu.main]]
+        name = 'Контакти'
+        pageRef = '/contact'
+        weight = 4
+
+  [languages.en]
+    label = 'English'
+    weight = 2
+    title = 'Akvathermal – Plumbing & Heating in Varna'
+    [languages.en.params]
+      description = 'Professional plumbing and heating services in Varna and the region – water supply, drainage and heating systems. New installations and repairs with nearly 20 years of experience. Established in 2009.'
+      heroBadge = 'Nearly 20 years of experience'
+      area = 'Varna & region'
+    [languages.en.menu]
+      [[languages.en.menu.main]]
+        name = 'Home'
+        pageRef = '/'
+        weight = 1
+      [[languages.en.menu.main]]
+        name = 'Services'
+        pageRef = '/services'
+        weight = 2
+      [[languages.en.menu.main]]
+        name = 'About'
+        pageRef = '/about'
+        weight = 3
+      [[languages.en.menu.main]]
+        name = 'Contact'
+        pageRef = '/contact'
+        weight = 4
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    noClasses = false
+
+[minify]
+  minifyOutput = true
