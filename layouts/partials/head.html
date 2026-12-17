@@ -17,8 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ "favicon.svg" | relURL }}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="preload" href="{{ "fonts/inter-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- if eq .Site.Language.Lang "bg" }}
+<link rel="preload" href="{{ "fonts/inter-cyrillic.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- end }}
 <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
 {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Site.Title }}">{{ end }}

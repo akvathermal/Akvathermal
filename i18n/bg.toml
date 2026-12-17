@@ -57,7 +57,7 @@ footer_links_title = "Бързи връзки"
 footer_contact_title = "Контакти"
 footer_area_label = "Район на работа"
 footer_rights = "Всички права запазени."
-footer_built = "Изработено с грижа за детайла."
+footer_credit = "Изработено от"
 
 contact_phone_label = "Телефон"
 contact_area_label = "Район"
