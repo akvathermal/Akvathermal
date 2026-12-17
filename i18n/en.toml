@@ -60,7 +60,6 @@ footer_rights = "All rights reserved."
 footer_built = "Made with attention to detail."
 
 contact_phone_label = "Phone"
-contact_email_label = "Email"
 contact_area_label = "Area"
 contact_hours_label = "Working hours"
 contact_hours_value = "Mon – Sat: 08:00 – 19:00"

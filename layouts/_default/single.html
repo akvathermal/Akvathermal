@@ -30,7 +30,6 @@
       <div class="contact-cards">
         {{ $info := slice
           (dict "icon" "phone" "label" (i18n "contact_phone_label") "value" .Site.Params.phone "href" (printf "tel:%s" .Site.Params.phoneHref))
-          (dict "icon" "mail" "label" (i18n "contact_email_label") "value" .Site.Params.email "href" (printf "mailto:%s" .Site.Params.email))
           (dict "icon" "pin" "label" (i18n "contact_area_label") "value" .Site.Params.area "href" "")
           (dict "icon" "clock" "label" (i18n "contact_hours_label") "value" (i18n "contact_hours_value") "href" "")
         }}

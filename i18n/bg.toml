@@ -60,7 +60,6 @@ footer_rights = "Всички права запазени."
 footer_built = "Изработено с грижа за детайла."
 
 contact_phone_label = "Телефон"
-contact_email_label = "Имейл"
 contact_area_label = "Район"
 contact_hours_label = "Работно време"
 contact_hours_value = "Пон – Съб: 08:00 – 19:00"

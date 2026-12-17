@@ -24,7 +24,6 @@
       <h3>{{ i18n "footer_contact_title" }}</h3>
       <ul class="footer-contact">
         <li><a href="tel:{{ .Site.Params.phoneHref }}">{{ partial "icon" "phone" }}<span>{{ .Site.Params.phone }}</span></a></li>
-        <li><a href="mailto:{{ .Site.Params.email }}">{{ partial "icon" "mail" }}<span>{{ .Site.Params.email }}</span></a></li>
         <li><span>{{ partial "icon" "pin" }}<span>{{ i18n "footer_area_label" }}: {{ .Site.Params.area }}</span></span></li>
         <li><span>{{ partial "icon" "clock" }}<span>{{ i18n "contact_hours_value" }}</span></span></li>
       </ul>

@@ -1,5 +1,5 @@
 # Акватермал – ВиК услуги във Варна и региона
-baseURL = 'https://akvathermal.github.io/Akvathermal/'
+baseURL = 'https://akvatermal.pagefive.net/'
 title = 'Акватермал'
 locale = 'bg-BG'
 defaultContentLanguage = 'bg'
@@ -12,9 +12,8 @@ enableEmoji = false
   brand = 'Акватермал'
   legalName = 'Акватермал ЕООД'
   eik = '200563997'
-  phone = '+359 000 000 000'
-  phoneHref = '+359000000000'
-  email = 'info@akvathermal.bg'
+  phone = '089 9 35 24 01'
+  phoneHref = '+359899352401'
   area = 'Варна и региона'
   founded = '2009'
   years = '17'
