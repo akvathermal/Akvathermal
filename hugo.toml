@@ -1,5 +1,5 @@
 # Акватермал – ВиК услуги във Варна и региона
-baseURL = 'https://akvatermal.pagefive.net/'
+baseURL = 'https://akvatermal.com/'
 title = 'Акватермал'
 locale = 'bg-BG'
 defaultContentLanguage = 'bg'
